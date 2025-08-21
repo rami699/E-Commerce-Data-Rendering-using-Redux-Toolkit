@@ -1,0 +1,31 @@
+import { useSelector } from "react-redux";
+import React, { useEffect, useState } from 'react';
+
+const SuperCoin = () => {
+    const [superCoins,setSuperCoins] = useState(0);
+const cartItems = useSelector(state => state.cart.cartItems);
+const totalAmount = cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
+useEffect(() => {
+    if (totalAmount === 69) {
+        setSuperCoins(6969); // smaller easter egg
+    } else if (totalAmount >= 100 && totalAmount < 250) {
+        setSuperCoins(10);
+    } else if (totalAmount >= 250) {
+        setSuperCoins(50);
+    } else {
+        setSuperCoins(0.69);
+    }
+}, [totalAmount])
+
+
+return (
+    <>
+        <div className="super-coins" style={{textAlign: 'center'}}>
+            <h2 className="super-coins-title">Super Coins</h2>
+            <p className="super-coins-info">You will earn {superCoins} super coins with this purchase.</p>
+        </div>
+    </>
+)
+}
+
+export default SuperCoin;
